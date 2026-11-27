@@ -68,7 +68,7 @@ const USE_INSTEAD =
   "`edit.mjs` covers image-in work, `batch.mjs --file prompts.json` runs a whole round. " +
   "They check the project's imagery cap, cap the size to one billing unit, write every paid call to " +
   "design/spend.jsonl, and never silently change model. If no route fits what you need, the fix is a new " +
-  "model in " + TOOLKIT + "/fal.mjs with a job in routes.mjs, made in the kit's own repository; from a " +
+  "model in " + TOOLKIT_HOME + "/fal.mjs with a job in routes.mjs, made in the kit's own repository; from a " +
   "project, write the need under 'For the kit' in the project's status.";
 
 let raw = "";
@@ -113,7 +113,7 @@ process.stdin.on("end", () => {
       }
       if (FAL_ENDPOINT.test(body)) {
         deny(
-          "fal-guard: " + script + " contains a direct fal.ai call and sits outside " + TOOLKIT +
+          "fal-guard: " + script + " contains a direct fal.ai call and sits outside " + TOOLKIT_HOME +
             ". Running it would spend without a ledger line. Delete it, or move what it does into " +
             "the toolkit as a job class." + USE_INSTEAD
         );
@@ -137,7 +137,7 @@ process.stdin.on("end", () => {
 
     if (body && FAL_ENDPOINT.test(body)) {
       deny(
-        "fal-guard: this writes a direct fal.ai caller to " + file + ", outside " + TOOLKIT + "." +
+        "fal-guard: this writes a direct fal.ai caller to " + file + ", outside " + TOOLKIT_HOME + "." +
           USE_INSTEAD
       );
     }
