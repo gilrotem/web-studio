@@ -27,6 +27,7 @@
 import { readFileSync } from "node:fs";
 
 const TOOLKIT = "skills/fal-image";
+const TOOLKIT_HOME = "C:/Users/Gil/.claude/skills/fal-image";
 
 // A fal endpoint, in any of its spellings.
 const FAL_ENDPOINT = /https?:\/\/(?:queue\.)?fal\.run\b|https?:\/\/api\.fal\.ai\b|['"`]@fal-ai\/client['"`]/i;
